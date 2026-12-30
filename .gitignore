@@ -11,3 +11,10 @@ HANDOFF*.md
 handoff-*.md
 _Status.md
 THREADS.md
+
+# On-device config, written from ios/config.example.js. Holds vault paths and
+# note names that should not be in version control.
+ios/config.js
+
+# Node
+node_modules/
