@@ -42,12 +42,28 @@ every entry script against a stubbed Scriptable API.
 
 ## Install
 
+### From the phone alone, no Mac
+
+Open Scriptable, tap **+**, paste in the whole of
+[`bootstrap.js`](bootstrap.js), name it **Install Capture Kit**, and run it. It
+downloads every file from this repo straight into Scriptable in the right
+layout, and creates `config.js` for you.
+
+Run it again any time to update. It never overwrites a `config.js` you have
+edited, and it only writes inside Scriptable's own iCloud folder.
+
+The repo is public, so this needs no token or sign-in. If you have moved this
+work to another branch, change `BRANCH` at the top of the script.
+
 ### On a Mac
 
 ```bash
 ./ios/install.sh            # copies into Scriptable's iCloud folder
 ./ios/install.sh --dry-run  # show what it would do first
 ```
+
+Note that Scriptable's folder lives under `~/Library/Mobile Documents/`, so it
+cannot be shared with a remote agent — this one is for you to run locally.
 
 ### By hand
 

@@ -22,6 +22,9 @@ vault**, chosen by one line of config.
 → **[ios/README.md](ios/README.md)** for setup
 → **[ios/shortcuts/RECIPES.md](ios/shortcuts/RECIPES.md)** to build the Shortcuts
 
+Installing needs no Mac: paste [`ios/bootstrap.js`](ios/bootstrap.js) into a new
+Scriptable script and run it, and it pulls everything else down itself.
+
 ### The split
 
 Shortcuts owns the things only it can do — camera, Apple's Vision OCR,
