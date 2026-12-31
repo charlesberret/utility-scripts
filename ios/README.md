@@ -10,8 +10,9 @@ input and a Scriptable script that does the work.
 | **URL to Note** | Share a link → fetch, strip to the article, save as Markdown |
 | **Receipt Log** | Photograph a receipt → confirm vendor/date/total → append a CSV row |
 | **Voice Note** | Dictate → punctuation repaired, reminders pulled out as tasks |
+| **Check Install** | Diagnostic: verifies the install, config and destination |
 
-All five write to whichever destination you configure: **Apple Notes**,
+All five capture automations write to whichever destination you configure: **Apple Notes**,
 **Markdown files in iCloud Drive**, or an **Obsidian vault**. Switching between
 them is one line in `config.js`; the Shortcuts do not change.
 
@@ -120,6 +121,22 @@ Scriptable's own iCloud folder.
 Files get YAML front matter (title, source, captured, tags, word count).
 Apple Notes gets the same information as plain lines at the top, since Notes
 has nowhere to put front matter.
+
+## When something is not working
+
+Run **Check Install** in Scriptable. It reports which modules are present,
+whether `config.js` resolves, whether the destination folder can actually be
+written to, and whether the libraries behave on the phone the way they do in
+the test suite. Tap *Copy this report* and paste it into an issue or a message
+if you want a second pair of eyes.
+
+That last group of checks exists because the test suite runs on V8 and the
+phone runs JavaScriptCore. A string or regex method that differs between the
+two would otherwise show up as a mysteriously wrong note rather than a failed
+check.
+
+It writes nothing except a probe file in the destination folder, which it
+deletes again.
 
 ## Build the Shortcuts
 

@@ -25,8 +25,8 @@ const FALLBACK = [
   "ios/lib/receipt.js", "ios/lib/text.js", "ios/lib/transcript.js",
   "ios/runtime/defaults.js", "ios/runtime/io.js", "ios/runtime/kit.js", "ios/runtime/ui.js",
   "ios/scriptable/Capture Passage.js", "ios/scriptable/Capture Text.js",
-  "ios/scriptable/Receipt Log.js", "ios/scriptable/URL to Note.js",
-  "ios/scriptable/Voice Note.js",
+  "ios/scriptable/Check Install.js", "ios/scriptable/Receipt Log.js",
+  "ios/scriptable/URL to Note.js", "ios/scriptable/Voice Note.js",
 ];
 
 /** Percent-encode each path segment but keep the separators. */

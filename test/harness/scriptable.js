@@ -62,6 +62,7 @@ function makeFileManager(store, kind) {
       return store.bookmarks.get(name);
     },
     allFileBookmarks: () => [...store.bookmarks.keys()].map((name) => ({ name })),
+    remove: (p) => { store.files.delete(p); store.dirs.delete(p); },
   };
   return fm;
 }
@@ -154,6 +155,13 @@ async function run(scriptName, o) {
       reload() {}
       present() {
         log.presented.push("table");
+        if (answers.__tapButton) {
+          for (const r of this.rows) {
+            for (const c of r.cells) {
+              if (c.type === "button" && c.title === answers.__tapButton && c.onTap) c.onTap();
+            }
+          }
+        }
         // Apply the scripted taps, then let the script read its own closure state.
         const picks = answers.__tableSelect;
         if (Array.isArray(picks)) {
@@ -175,9 +183,9 @@ async function run(scriptName, o) {
         return Promise.resolve(opts.fetch);
       }
     },
-    Pasteboard: { pasteString: () => opts.clipboard || "", copy: () => {} },
+    Pasteboard: { pasteString: () => opts.clipboard || "", copy: (v) => { log.copied = v; } },
     Safari: { open: (u) => { log.opened.push(u); }, openInApp: (u) => { log.opened.push(u); } },
-    Color: { gray: () => ({}), blue: () => ({}) },
+    Color: { gray: () => ({}), blue: () => ({}), red: () => ({}) },
     Device: { isPhone: () => true },
   };
 

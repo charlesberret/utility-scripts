@@ -16,6 +16,9 @@ script:
 | **Receipt Log** | Photograph a receipt → confirm vendor/date/total → append a CSV row |
 | **Voice Note** | Dictate → punctuation repaired, reminders pulled out as tasks |
 
+Plus **Check Install**, a diagnostic that verifies the install and self-tests
+the libraries on the device.
+
 Each writes to **Apple Notes**, **Markdown in iCloud Drive**, or an **Obsidian
 vault**, chosen by one line of config.
 

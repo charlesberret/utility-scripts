@@ -1,0 +1,35 @@
+name: test
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      # The suite has no runtime dependencies; Playwright is needed only for the
+      # web view picker test, which skips itself when the package is absent.
+      - name: Install dev dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Install Chromium for the web view test
+        run: npx --yes playwright install --with-deps chromium
+
+      - name: Run tests
+        run: npm test
+
+      # Guards the three places the on-device layout is declared: the entry
+      # scripts on disk, bootstrap.js's fallback manifest, and install.sh.
+      - name: Check the installers cover every entry script
+        run: node scripts/check-manifest.mjs
+
+      - name: Check shell scripts parse
+        run: for f in ios/install.sh archive/*.sh; do bash -n "$f" || exit 1; done

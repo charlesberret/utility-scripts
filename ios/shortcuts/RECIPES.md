@@ -158,6 +158,15 @@ it hands-free.
 
 ---
 
+## Check Install
+
+No Shortcut needed — run it from Scriptable directly. It verifies the install,
+the config, and that the destination folder is writable, then self-tests the
+libraries on the device. Start here when something misbehaves; it will usually
+name the cause.
+
+---
+
 ## Troubleshooting
 
 **"No text came through from the Shortcut."**
@@ -177,6 +186,9 @@ the file was written instead; look for the notification naming the filename.
 **"File Bookmark … not found."**
 Open Scriptable → Settings → File Bookmarks and add a bookmark whose name
 matches `config.js` exactly, pointing at the folder you want written to.
+
+**Anything else.** Run **Check Install** in Scriptable and read what it says,
+or tap *Copy this report* and send it on.
 
 **The picker shows one giant paragraph.**
 Vision returned the page without blank lines between paragraphs. Set
