@@ -1,0 +1,22 @@
+{
+  "name": "utility-scripts",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS capture automations (Shortcuts + Scriptable) and assorted utilities",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "test:unit": "node --test test/text.test.js test/note.test.js test/receipt.test.js test/readability.test.js test/transcript.test.js test/citation.test.js test/defaults.test.js",
+    "test:integration": "node --test test/integration.test.js",
+    "test:webview": "node --test test/webview-picker.test.js",
+    "test:checker": "node --test test/check-install.test.js",
+    "check:manifest": "node scripts/check-manifest.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "devDependencies": {
+    "playwright": "^1.49.0"
+  }
+}
